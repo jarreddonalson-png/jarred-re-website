@@ -148,7 +148,7 @@ function jarred_re_customizer( $wp_customize ) {
         'agent_phone'     => [ 'Phone Number',            'text',     '' ],
         'agent_email'     => [ 'Email Address',           'email',    '' ],
         'agent_license'   => [ 'License Number',          'text',     '' ],
-        'agent_brokerage' => [ 'Brokerage Name',          'text',     'Keller Williams KC North' ],
+        'agent_brokerage' => [ 'Brokerage Name',          'text',     'Keller Williams Kansas City North' ],
         'agent_bio_short' => [ 'Short Bio (hero tagline)','textarea',  'Helping Kansas City families find their next home with honesty, expertise, and care.' ],
         'facebook_url'    => [ 'Facebook URL',            'url',      '' ],
         'instagram_url'   => [ 'Instagram URL',           'url',      '' ],
