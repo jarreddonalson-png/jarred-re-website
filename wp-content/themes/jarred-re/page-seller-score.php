@@ -312,7 +312,7 @@ button{cursor:pointer;font-family:var(--sans)}
           <div class="gate-field"><label>Home Address or Zip Code</label><input type="text" id="f-address" placeholder="64155" autocomplete="postal-code"></div>
           <p class="form-error" id="form-error">Please fill in your name, email, and zip code to receive your report.</p>
           <button class="btn-gate" id="gate-btn" onclick="submitGate()">Send My Report →</button>
-          <p class="gate-consent">By submitting, you agree to be contacted by Jarred Donalson, REALTOR®, Keller Williams KC North. No spam. Unsubscribe anytime.</p>
+          <p class="gate-consent">By submitting, you agree to be contacted by Jarred Donalson, REALTOR®, Keller Williams Kansas City North. No spam. Unsubscribe anytime.</p>
         </div>
       </div>
     </div>
@@ -381,11 +381,11 @@ button{cursor:pointer;font-family:var(--sans)}
       </div>
     </div>
 
-    <p class="disclaimer">This assessment is intended for informational and educational purposes only. Grade calculations are based on responses provided and do not constitute a formal appraisal, inspection report, or guaranteed sale price. Market conditions in the Kansas City metro area vary by neighborhood, zip code, season, and buyer demand. Actual results will differ. Jarred Donalson is a licensed REALTOR® with Keller Williams KC North. Equal Housing Opportunity.</p>
+    <p class="disclaimer">This assessment is intended for informational and educational purposes only. Grade calculations are based on responses provided and do not constitute a formal appraisal, inspection report, or guaranteed sale price. Market conditions in the Kansas City metro area vary by neighborhood, zip code, season, and buyer demand. Actual results will differ. Jarred Donalson is a licensed REALTOR® with Keller Williams Kansas City North. Equal Housing Opportunity.</p>
 
     <footer class="footer">
       <div class="footer-brand">Reside in KC</div>
-      <div class="footer-agent">Jarred Donalson, REALTOR® · Keller Williams KC North</div>
+      <div class="footer-agent">Jarred Donalson, REALTOR® · Keller Williams Kansas City North</div>
       <div class="footer-contact">
         <a href="tel:8167190829">816-719-0829</a>
         <a href="mailto:jarred.donalson@kw.com">jarred.donalson@kw.com</a>
