@@ -79,7 +79,7 @@ $brokerage_address  = get_theme_mod( 'brokerage_address',  '310 NW Englewood Rd,
                         echo '<ul>
                             <li><a href="' . esc_url( home_url( '/resources/buyers' ) ) . '">Buyer Resources</a></li>
                             <li><a href="' . esc_url( home_url( '/resources/sellers' ) ) . '">Seller Resources</a></li>
-                            <li><a href="' . esc_url( home_url( '/resources/first-time-buyers' ) ) . '">First-Time Buyers</a></li>
+                            <li><a href="' . esc_url( home_url( '/first-time-home-buyer-guide/' ) ) . '">First-Time Buyers</a></li>
                         </ul>';
                     },
                 ] );
