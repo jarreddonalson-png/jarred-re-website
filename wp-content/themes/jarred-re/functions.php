@@ -589,3 +589,57 @@ add_action( 'wp_head', function () { ?>
 })();
 </script>
 <?php }, 21 );
+/* ============================================================
+   KANSAS CITY MATCH QUIZ — LEAD EMAIL
+   Used by the quiz in the Custom HTML block on the quiz page.
+   Emails Jarred the visitor's contact info, answers and matches.
+   No security token is required here, on purpose: a cached page
+   can carry an expired one, which would drop a real lead. The
+   hidden field and hourly limit below handle spam.
+   ============================================================ */
+function jarred_re_handle_match_quiz() {
+    // Honeypot: bots fill the hidden field. Pretend success, send nothing.
+    if ( ! empty( $_POST['website'] ) ) {
+        wp_send_json_success( [ 'message' => 'Sent.' ] );
+    }
+
+    $name    = mb_substr( sanitize_text_field( wp_unslash( $_POST['first_name'] ?? '' ) ), 0, 60 );
+    $email   = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
+    $phone   = mb_substr( sanitize_text_field( wp_unslash( $_POST['phone'] ?? '' ) ), 0, 30 );
+    $matches = mb_substr( sanitize_textarea_field( wp_unslash( $_POST['matches'] ?? '' ) ), 0, 400 );
+    $answers = mb_substr( sanitize_textarea_field( wp_unslash( $_POST['answers'] ?? '' ) ), 0, 2000 );
+
+    if ( ! $name || ! is_email( $email ) ) {
+        wp_send_json_error( [ 'message' => 'Please add your first name and a valid email address.' ] );
+    }
+
+    // Simple limit: 5 sends per visitor per hour.
+    $key   = 'kcq_' . md5( $_SERVER['REMOTE_ADDR'] ?? '' );
+    $count = (int) get_transient( $key );
+    if ( $count >= 5 ) {
+        wp_send_json_error( [ 'message' => 'Too many requests. Please try again in a little while.' ] );
+    }
+    set_transient( $key, $count + 1, HOUR_IN_SECONDS );
+
+    $body = "New Kansas City match quiz lead\n\n"
+        . "Name: {$name}\nEmail: {$email}\nPhone: " . ( $phone ?: '(not given)' ) . "\n\n"
+        . "THEIR MATCHES\n" . ( $matches ?: '(none)' ) . "\n\n"
+        . "THEIR ANSWERS\n" . ( $answers ?: '(none)' ) . "\n\n"
+        . ( $phone ? "Agreed to be contacted by email, call and text: yes\n" : "Agreed to be contacted by email: yes\n" )
+        . 'Page: ' . esc_url_raw( (string) wp_get_referer() ) . "\n"
+        . 'Time: ' . wp_date( 'M j, Y g:i a' );
+
+    $sent = wp_mail(
+        get_theme_mod( 'agent_email', get_option( 'admin_email' ) ),
+        "Match quiz lead: {$name}",
+        $body,
+        [ "Reply-To: {$name} <{$email}>", 'Content-Type: text/plain; charset=UTF-8' ]
+    );
+
+    if ( $sent ) {
+        wp_send_json_success( [ 'message' => 'Sent.' ] );
+    }
+    wp_send_json_error( [ 'message' => "That didn't send. Try again, or text me at 816-719-0829 (office 816-452-4200)." ] );
+}
+add_action( 'wp_ajax_jarred_match_quiz',        'jarred_re_handle_match_quiz' );
+add_action( 'wp_ajax_nopriv_jarred_match_quiz', 'jarred_re_handle_match_quiz' );
